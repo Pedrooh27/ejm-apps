@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="EJM Capas" />
+  <meta name="theme-color" content="#FFFFFF" />
+  <title>EJM Car — Capa de Pasta</title>
+
+  <!-- Ícone do site e atalho na tela inicial (iPhone e Android) -->
+  <link rel="icon" type="image/png" href="./logo-ejm.png" />
+  <link rel="apple-touch-icon" href="./logo-ejm.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:ital,wght@0,500;0,700;0,800;1,900&display=swap" rel="stylesheet" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+
+  <style>
+    :root {
+      --brand-red: #C83232;
+      --brand-red-dark: #A62424;
+      --brand-black: #111111;
+      --bg-app: #F3F4F6;
+      --bg-card: #FFFFFF;
+      --border-ui: #E5E7EB;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-app);
+      color: #1F2937;
+      min-height: 100vh;
+    }
+
+    /* Cabeçalho branco para destacar a logo oficial em preto e vermelho */
+    .app-header {
+      background: #FFFFFF;
+      color: var(--brand-black);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 4px solid var(--brand-red);
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .app-brand { display: flex; align-items: center; gap: 16px; }
+
+    .app-header-logo {
+      height: 48px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .app-brand-badge {
+      background: var(--brand-red);
+      color: #FFF;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-style: italic;
+      font-size: 18px;
+      padding: 4px 10px;
+      border-radius: 6px;
+      display: none;
+    }
+
+    .app-title {
+      border-left: 2px solid #E5E7EB;
+      padding-left: 14px;
+    }
+    .app-title h1 { font-size: 16px; font-weight: 700; color: var(--brand-black); }
+    .app-title p { font-size: 12px; color: #6B7280; }
+
+    .app-container {
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 430px 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .form-panel {
+      background: var(--bg-card);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+      border: 1px solid var(--border-ui);
+    }
+
+    .form-section-title { font-size: 15px; font-weight: 700; color: var(--brand-black); margin-bottom: 18px; }
+    .field-group { margin-bottom: 16px; }
+    .field-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+    .field-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #374151;
+      margin-bottom: 6px;
+    }
+
+    .field-group label span.optional-tag {
+      font-weight: 500;
+      text-transform: none;
+      color: #6B7280;
+      font-size: 12px;
+      letter-spacing: 0;
+    }
+
+    .field-group input {
+      width: 100%;
+      height: 54px;
+      padding: 0 16px;
+      font-size: 17px;
+      font-family: inherit;
+      font-weight: 500;
+      color: var(--brand-black);
+      background: #F9FAFB;
+      border: 2px solid #D1D5DB;
+      border-radius: 12px;
+      transition: all 0.15s ease;
+    }
+
+    .field-group input:focus {
+      outline: none;
+      background: #FFF;
+      border-color: var(--brand-red);
+      box-shadow: 0 0 0 4px rgba(200, 50, 50, 0.12);
+    }
+
+    #input-placa { text-transform: uppercase; font-weight: 700; letter-spacing: 1.5px; }
+
+    .actions-stack { display: flex; flex-direction: column; gap: 12px; margin-top: 22px; }
+
+    .btn {
+      width: 100%;
+      min-height: 54px;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: none;
+      transition: transform 0.1s ease, background-color 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.65; cursor: wait; }
+    .btn-primary { background: var(--brand-red); color: #FFF; }
+    .btn-primary:hover { background: var(--brand-red-dark); }
+    .btn-secondary { background: var(--brand-black); color: #FFF; }
+    .btn-secondary:hover { background: #27272A; }
+    .btn-outline { background: #FFF; color: #374151; border: 2px solid #D1D5DB; }
+    .btn-outline:hover { background: #F3F4F6; }
+
+    .logo-config-box {
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px dashed #D1D5DB;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .logo-config-info { font-size: 12px; color: #6B7280; }
+    .logo-config-info strong { display: block; color: #374151; font-size: 13px; }
+    .logo-config-actions { display: flex; gap: 8px; }
+
+    .btn-small {
+      min-height: 36px;
+      padding: 6px 12px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 8px;
+      cursor: pointer;
+      border: 1px solid #D1D5DB;
+      background: #F9FAFB;
+      color: #374151;
+    }
+    .btn-small-danger { color: #B91C1C; border-color: #FECACA; background: #FEF2F2; }
+    #logo-file-input { display: none; }
+
+    /* ==================== PRÉ-VISUALIZAÇÃO A4 ==================== */
+    .preview-panel { display: flex; flex-direction: column; align-items: center; width: 100%; }
+    .preview-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: #6B7280;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    #preview-viewport { width: 100%; display: flex; justify-content: center; overflow: hidden; }
+    #preview-scale-wrapper { position: relative; }
+
+    /* FOLHA A4 (794px x 1123px) */
+    #a4-sheet {
+      width: 794px;
+      height: 1123px;
+      background: #FFFFFF;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.14);
+      position: relative;
+      transform-origin: top left;
+      display: flex;
+      flex-direction: column;
+      padding: 96px 64px 96px 64px;
+      color: #1F2937;
+      overflow: hidden;
+    }
+
+    /* Faixas diagonais vermelhas (Topo Esquerdo e Rodapé Direito) */
+    .stripe-top-left {
+      position: absolute;
+      top: 26px;
+      left: 0;
+      width: 265px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .stripe-top-left .bar-thin {
+      height: 5px;
+      width: 100%;
+      background: var(--brand-red);
+      clip-path: polygon(0 0, 100% 0, calc(100% - 4px) 100%, 0 100%);
+    }
+    .stripe-top-left .bar-thick {
+      height: 18px;
+      width: calc(100% - 6px);
+      background: var(--brand-red);
+      clip-path: polygon(0 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+    }
+
+    .stripe-bottom-right {
+      position: absolute;
+      bottom: 26px;
+      right: 0;
+      width: 295px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+    .stripe-bottom-right .bar-thin {
+      height: 5px;
+      width: calc(100% - 12px);
+      background: var(--brand-red);
+      clip-path: polygon(4px 0, 100% 0, 100% 100%, 0 100%);
+    }
+    .stripe-bottom-right .bar-thick {
+      height: 18px;
+      width: 100%;
+      background: var(--brand-red);
+      clip-path: polygon(14px 0, 100% 0, 100% 100%, 0 100%);
+    }
+
+    /* TOPO: Grade 4x4 à esquerda + Logo */
+    .cover-header {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 44px;
+      margin-bottom: 105px;
+      min-height: 145px;
+    }
+
+    .dots-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 11px);
+      grid-template-rows: repeat(4, 11px);
+      gap: 24px;
+      flex-shrink: 0;
+    }
+
+    .dots-grid span {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background-color: #2B2B2B;
+      display: block;
+    }
+
+    .cover-logo-area {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 140px;
+    }
+
+    #cover-logo-img {
+      max-width: 450px;
+      max-height: 165px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: none;
+    }
+
+    .logo-placeholder { display: flex; flex-direction: column; align-items: center; user-select: none; }
+    .logo-placeholder-main {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-style: italic;
+      font-size: 76px;
+      line-height: 0.9;
+      letter-spacing: 3px;
+      color: #111;
+    }
+    .logo-placeholder-sub { display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 8px; }
+    .logo-placeholder-bars { flex: 1; display: flex; flex-direction: column; gap: 4px; }
+    .logo-placeholder-bars span:first-child { height: 4px; background: var(--brand-red); transform: skewX(-18deg); }
+    .logo-placeholder-bars span:last-child { height: 10px; background: var(--brand-red); transform: skewX(-18deg); }
+    .logo-placeholder-car {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-style: italic;
+      font-size: 26px;
+      letter-spacing: 4px;
+      color: var(--brand-red);
+    }
+
+    /* BLOCO CENTRAL */
+    .cover-main-box {
+      width: 100%;
+      border: 3px solid var(--brand-red);
+      border-radius: 38px;
+      padding: 36px 26px 46px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      background: #FFF;
+    }
+
+    .cover-field { display: flex; flex-direction: column; align-items: center; width: 100%; }
+
+    .cover-field-label {
+      font-family: 'Montserrat', 'Inter', sans-serif;
+      font-size: 28px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #2B2B2B;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    .cover-field-label.is-bold {
+      font-size: 32px;
+      font-weight: 800;
+      color: #222;
+    }
+
+    .cover-pill {
+      width: 100%;
+      min-height: 68px;
+      border: 1.8px solid var(--brand-red);
+      border-radius: 22px;
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: #FFF;
+    }
+
+    .cover-pill-value {
+      font-family: 'Inter', sans-serif;
+      font-size: 34px;
+      font-weight: 500;
+      color: #1F2937;
+      line-height: 1.2;
+      word-break: break-word;
+    }
+
+    .cover-pill-value.is-placeholder { color: #D1D5DB; }
+
+    .cover-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 0.62fr;
+      gap: 36px;
+      width: 100%;
+      margin-top: 6px;
+    }
+
+    .cover-row-placa {
+      width: 72%;
+      margin: 12px auto 0 auto;
+    }
+
+    .cover-pill-placa .cover-pill-value {
+      font-size: 36px;
+      font-weight: 600;
+      letter-spacing: 2px;
+    }
+
+    /* OBSERVAÇÃO OPCIONAL */
+    .cover-obs-container {
+      margin-top: 34px;
+      text-align: center;
+      display: none;
+    }
+    .cover-obs-container.is-visible { display: block; }
+    .cover-obs-text {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 24px;
+      font-weight: 600;
+      color: #374151;
+    }
+
+    @media (max-width: 1024px) {
+      .app-container { grid-template-columns: 1fr; max-width: 760px; padding: 16px; }
+    }
+
+    @media (max-width: 520px) {
+      .app-header { padding: 10px 16px; }
+      .app-header-logo { height: 38px; }
+      .app-title h1 { font-size: 14px; }
+      .field-row-2 { grid-template-columns: 1fr; }
+    }
+
+    @page { size: A4 portrait; margin: 0; }
+
+    @media print {
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+      html, body { width: 210mm !important; height: 297mm !important; margin: 0 !important; padding: 0 !important; background: #FFF !important; overflow: hidden !important; }
+      .app-header, .form-panel, .preview-label { display: none !important; }
+      .app-container, .preview-panel, #preview-viewport, #preview-scale-wrapper {
+        display: block !important; width: 210mm !important; height: 297mm !important; max-width: none !important; margin: 0 !important; padding: 0 !important;
+      }
+      #a4-sheet {
+        width: 210mm !important; height: 297mm !important; transform: none !important; box-shadow: none !important;
+        margin: 0 !important; page-break-after: avoid !important; page-break-inside: avoid !important;
+      }
+      .cover-pill-value.is-placeholder { visibility: hidden !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="app-header">
+    <div class="app-brand">
+      <img
+        id="header-logo-img"
+        class="app-header-logo"
+        src="./logo-ejm.png"
+        alt="EJM Car"
+        onerror="this.style.display='none'; document.getElementById('header-badge-fallback').style.display='block';"
+      />
+      <div id="header-badge-fallback" class="app-brand-badge">EJM CAR</div>
+      <div class="app-title">
+        <h1>Gerador de Capa de Pasta</h1>
+        <p>Padrão A4 • Imprimir ou salvar PNG</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="app-container">
+    <section class="form-panel">
+      <div class="form-section-title">Dados do Veículo</div>
+
+      <form id="vehicle-form" autocomplete="off" onsubmit="return false;">
+        <div class="field-group">
+          <label for="input-carro">Carro (Modelo + Versão)</label>
+          <input type="text" id="input-carro" placeholder="Ex: Sandero EXP 16v" maxlength="60" />
+        </div>
+
+        <div class="field-row-2">
+          <div class="field-group">
+            <label for="input-cor">Cor</label>
+            <input type="text" id="input-cor" placeholder="Ex: Verde" maxlength="25" />
+          </div>
+          <div class="field-group">
+            <label for="input-ano">Ano</label>
+            <input type="text" id="input-ano" placeholder="Ex: 2011" maxlength="12" inputmode="numeric" />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="input-placa">Placa</label>
+          <input type="text" id="input-placa" placeholder="Ex: ETR1A20" maxlength="10" autocapitalize="characters" />
+        </div>
+
+        <div class="field-group">
+          <label for="input-obs">Observação <span class="optional-tag">(opcional)</span></label>
+          <input type="text" id="input-obs" placeholder="Ex: Procuração JR" maxlength="65" />
+        </div>
+
+        <div class="actions-stack">
+          <button type="button" class="btn btn-primary" id="btn-print">Imprimir / Salvar PDF</button>
+          <button type="button" class="btn btn-secondary" id="btn-download-png">
+            <span id="btn-download-text">Baixar Imagem (PNG)</span>
+          </button>
+          <button type="button" class="btn btn-outline" id="btn-clear">Limpar Campos</button>
+        </div>
+      </form>
+
+      <div class="logo-config-box">
+        <div class="logo-config-info">
+          <strong>Logo da EJM Car</strong>
+          <span id="logo-status">Logo oficial padrão ativa</span>
+        </div>
+        <div class="logo-config-actions">
+          <input type="file" id="logo-file-input" accept="image/png, image/jpeg, image/webp" />
+          <button type="button" class="btn-small" id="btn-upload-logo">Trocar Logo</button>
+          <button type="button" class="btn-small btn-small-danger" id="btn-remove-logo" style="display: none;">Restaurar Padrão</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="preview-panel">
+      <div class="preview-label">Pré-visualização (Folha A4 Retrato)</div>
+      <div id="preview-viewport">
+        <div id="preview-scale-wrapper">
+          <div id="a4-sheet">
+            <!-- Faixas decorativas -->
+            <div class="stripe-top-left" aria-hidden="true">
+              <div class="bar-thin"></div>
+              <div class="bar-thick"></div>
+            </div>
+            <div class="stripe-bottom-right" aria-hidden="true">
+              <div class="bar-thin"></div>
+              <div class="bar-thick"></div>
+            </div>
+
+            <!-- Topo -->
+            <div class="cover-header">
+              <div class="dots-grid" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span><span></span>
+              </div>
+
+              <div class="cover-logo-area">
+                <img id="cover-logo-img" alt="Logo EJM Car" />
+                <div class="logo-placeholder" id="cover-logo-placeholder">
+                  <div class="logo-placeholder-main">EJM</div>
+                  <div class="logo-placeholder-sub">
+                    <div class="logo-placeholder-bars"><span></span><span></span></div>
+                    <div class="logo-placeholder-car">CAR</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bloco Central -->
+            <div class="cover-main-box">
+              <div class="cover-field">
+                <div class="cover-field-label is-bold">CARRO:</div>
+                <div class="cover-pill">
+                  <div class="cover-pill-value is-placeholder" id="preview-carro">Sandero EXP 16v</div>
+                </div>
+              </div>
+
+              <div class="cover-row-2">
+                <div class="cover-field">
+                  <div class="cover-field-label">COR</div>
+                  <div class="cover-pill">
+                    <div class="cover-pill-value is-placeholder" id="preview-cor">Verde</div>
+                  </div>
+                </div>
+                <div class="cover-field">
+                  <div class="cover-field-label">ANO</div>
+                  <div class="cover-pill">
+                    <div class="cover-pill-value is-placeholder" id="preview-ano">2011</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="cover-row-placa">
+                <div class="cover-field">
+                  <div class="cover-field-label">PLACA</div>
+                  <div class="cover-pill cover-pill-placa">
+                    <div class="cover-pill-value is-placeholder" id="preview-placa">ETR1A20</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Observação opcional -->
+            <div class="cover-obs-container" id="preview-obs-container">
+              <div class="cover-obs-text" id="preview-obs"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+      const STORAGE_LOGO_KEY = 'ejm_car_official_logo_v1';
+      const DEFAULT_LOGO_PATH = './logo-ejm.png';
+      const A4_W = 794, A4_H = 1123;
+
+      const inputCarro = document.getElementById('input-carro');
+      const inputCor = document.getElementById('input-cor');
+      const inputAno = document.getElementById('input-ano');
+      const inputPlaca = document.getElementById('input-placa');
+      const inputObs = document.getElementById('input-obs');
+
+      const previewCarro = document.getElementById('preview-carro');
+      const previewCor = document.getElementById('preview-cor');
+      const previewAno = document.getElementById('preview-ano');
+      const previewPlaca = document.getElementById('preview-placa');
+      const previewObsContainer = document.getElementById('preview-obs-container');
+      const previewObs = document.getElementById('preview-obs');
+
+      const logoFileInput = document.getElementById('logo-file-input');
+      const btnUploadLogo = document.getElementById('btn-upload-logo');
+      const btnRemoveLogo = document.getElementById('btn-remove-logo');
+      const logoStatus = document.getElementById('logo-status');
+      const coverLogoImg = document.getElementById('cover-logo-img');
+      const coverLogoPlaceholder = document.getElementById('cover-logo-placeholder');
+      const headerLogoImg = document.getElementById('header-logo-img');
+      const headerBadgeFallback = document.getElementById('header-badge-fallback');
+
+      const btnPrint = document.getElementById('btn-print');
+      const btnDownloadPng = document.getElementById('btn-download-png');
+      const btnDownloadText = document.getElementById('btn-download-text');
+      const btnClear = document.getElementById('btn-clear');
+      const previewViewport = document.getElementById('preview-viewport');
+      const previewScaleWrapper = document.getElementById('preview-scale-wrapper');
+      const a4Sheet = document.getElementById('a4-sheet');
+
+      function updateField(inputEl, previewEl, fallback, baseSize) {
+        const val = inputEl.value.trim();
+        previewEl.textContent = val || fallback;
+        previewEl.classList.toggle('is-placeholder', !val);
+        if (baseSize) {
+          previewEl.style.fontSize = val.length > 34 ? '24px' : val.length > 24 ? '28px' : baseSize + 'px';
+        }
+      }
+
+      function updateAll() {
+        updateField(inputCarro, previewCarro, 'Sandero EXP 16v', 34);
+        updateField(inputCor, previewCor, 'Verde', 34);
+        updateField(inputAno, previewAno, '2011', 34);
+        updateField(inputPlaca, previewPlaca, 'ETR1A20');
+        const obs = inputObs.value.trim();
+        previewObs.textContent = obs;
+        previewObsContainer.classList.toggle('is-visible', !!obs);
+      }
+
+      inputPlaca.addEventListener('input', function () {
+        const pos = this.selectionStart;
+        this.value = this.value.toUpperCase();
+        if (typeof pos === 'number') this.setSelectionRange(pos, pos);
+        updateAll();
+      });
+
+      [inputCarro, inputCor, inputAno, inputObs].forEach(el => el.addEventListener('input', updateAll));
+
+      function fitPreview() {
+        const w = previewViewport.clientWidth;
+        if (!w) return;
+        const scale = Math.min(1, (w - 4) / A4_W);
+        a4Sheet.style.transform = `scale(${scale})`;
+        previewScaleWrapper.style.width = `${Math.round(A4_W * scale)}px`;
+        previewScaleWrapper.style.height = `${Math.round(A4_H * scale)}px`;
+      }
+      window.addEventListener('resize', fitPreview);
+      window.addEventListener('orientationchange', () => setTimeout(fitPreview, 150));
+
+      function loadDefaultLogo() {
+        coverLogoImg.onload = () => {
+          coverLogoImg.style.display = 'block';
+          coverLogoPlaceholder.style.display = 'none';
+          logoStatus.textContent = 'Logo oficial padrão ativa';
+        };
+        coverLogoImg.onerror = () => {
+          coverLogoImg.style.display = 'none';
+          coverLogoPlaceholder.style.display = 'flex';
+          logoStatus.textContent = 'Coloque "logo-ejm.png" na pasta ou envie abaixo';
+        };
+        coverLogoImg.src = DEFAULT_LOGO_PATH;
+        headerLogoImg.src = DEFAULT_LOGO_PATH;
+        headerLogoImg.style.display = 'block';
+        headerBadgeFallback.style.display = 'none';
+        btnRemoveLogo.style.display = 'none';
+      }
+
+      function applyLogo(dataUrl) {
+        if (dataUrl) {
+          coverLogoImg.onload = null;
+          coverLogoImg.onerror = null;
+          coverLogoImg.src = dataUrl;
+          coverLogoImg.style.display = 'block';
+          coverLogoPlaceholder.style.display = 'none';
+          headerLogoImg.src = dataUrl;
+          headerLogoImg.style.display = 'block';
+          headerBadgeFallback.style.display = 'none';
+          btnRemoveLogo.style.display = 'inline-flex';
+          logoStatus.textContent = 'Logo personalizada salva no navegador';
+        } else {
+          loadDefaultLogo();
+        }
+      }
+
+      let savedLogo = null;
+      try { savedLogo = localStorage.getItem(STORAGE_LOGO_KEY); } catch (e) {}
+      applyLogo(savedLogo);
+
+      btnUploadLogo.addEventListener('click', () => logoFileInput.click());
+      logoFileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const max = 900;
+            let w = img.width, h = img.height;
+            if (w > max || h > max) { const r = Math.min(max / w, max / h); w = Math.round(w * r); h = Math.round(h * r); }
+            const c = document.createElement('canvas'); c.width = w; c.height = h;
+            c.getContext('2d').drawImage(img, 0, 0, w, h);
+            const url = c.toDataURL('image/png');
+            try { localStorage.setItem(STORAGE_LOGO_KEY, url); } catch (err) {}
+            applyLogo(url);
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+        logoFileInput.value = '';
+      });
+
+      btnRemoveLogo.addEventListener('click', () => {
+        try { localStorage.removeItem(STORAGE_LOGO_KEY); } catch (e) {}
+        applyLogo(null);
+      });
+
+      btnPrint.addEventListener('click', () => {
+        const orig = document.title;
+        const p = inputPlaca.value.trim(), c = inputCarro.value.trim();
+        if (c || p) document.title = `Capa_EJM_${[c, p].filter(Boolean).join('_')}`;
+        window.print();
+        setTimeout(() => { document.title = orig; }, 500);
+      });
+
+      btnDownloadPng.addEventListener('click', async () => {
+        if (typeof html2canvas === 'undefined') { alert('Aguarde carregar ou verifique a internet.'); return; }
+        btnDownloadPng.disabled = true;
+        btnDownloadText.textContent = 'Gerando PNG...';
+        try {
+          const canvas = await html2canvas(a4Sheet, {
+            scale: 2.5,
+            useCORS: true,
+            backgroundColor: '#FFFFFF',
+            width: A4_W,
+            height: A4_H,
+            windowWidth: A4_W,
+            windowHeight: A4_H,
+            onclone: (doc) => {
+              const s = doc.getElementById('a4-sheet');
+              s.style.transform = 'none';
+              s.style.boxShadow = 'none';
+              doc.querySelectorAll('.cover-pill-value.is-placeholder').forEach(el => el.style.visibility = 'hidden');
+            }
+          });
+          const clean = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_|_$/g, '');
+          const name = `Capa_EJM_${[clean(inputCarro.value), clean(inputPlaca.value)].filter(Boolean).join('_') || 'Veiculo'}.png`;
+          const a = document.createElement('a'); a.download = name; a.href = canvas.toDataURL('image/png'); a.click();
+        } catch (err) {
+          alert('Erro ao gerar PNG. Tente Imprimir / Salvar PDF.');
+        } finally {
+          btnDownloadPng.disabled = false;
+          btnDownloadText.textContent = 'Baixar Imagem (PNG)';
+        }
+      });
+
+      btnClear.addEventListener('click', () => {
+        [inputCarro, inputCor, inputAno, inputPlaca, inputObs].forEach(el => el.value = '');
+        updateAll();
+        inputCarro.focus();
+      });
+
+      updateAll();
+      fitPreview();
+    })();
+  </script>
+</body>
+</html>
