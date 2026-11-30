@@ -2,8 +2,9 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="EJM Capas" />
   <meta name="theme-color" content="#FFFFFF" />
   <title>EJM Car — Capa de Pasta</title>
@@ -27,20 +28,29 @@
       --border-ui: #E5E7EB;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
 
-    body {
+    html, body {
+      width: 100%;
+      max-width: 100%;
+      overflow-x: hidden;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background-color: var(--bg-app);
       color: #1F2937;
       min-height: 100vh;
+      -webkit-text-size-adjust: 100%;
     }
 
     /* Cabeçalho branco para destacar a logo oficial em preto e vermelho */
     .app-header {
       background: #FFFFFF;
       color: var(--brand-black);
-      padding: 12px 24px;
+      padding: calc(12px + env(safe-area-inset-top)) 20px 12px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -49,15 +59,24 @@
       position: sticky;
       top: 0;
       z-index: 20;
+      width: 100%;
     }
 
-    .app-brand { display: flex; align-items: center; gap: 16px; }
+    .app-brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+      width: 100%;
+    }
 
     .app-header-logo {
-      height: 48px;
+      height: 44px;
       width: auto;
+      max-width: 150px;
       object-fit: contain;
       display: block;
+      flex-shrink: 0;
     }
 
     .app-brand-badge {
@@ -66,44 +85,72 @@
       font-family: 'Montserrat', sans-serif;
       font-weight: 900;
       font-style: italic;
-      font-size: 18px;
+      font-size: 16px;
       padding: 4px 10px;
       border-radius: 6px;
       display: none;
+      flex-shrink: 0;
     }
 
     .app-title {
       border-left: 2px solid #E5E7EB;
-      padding-left: 14px;
+      padding-left: 12px;
+      min-width: 0;
     }
-    .app-title h1 { font-size: 16px; font-weight: 700; color: var(--brand-black); }
-    .app-title p { font-size: 12px; color: #6B7280; }
+    .app-title h1 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--brand-black);
+      line-height: 1.2;
+    }
+    .app-title p {
+      font-size: 12px;
+      color: #6B7280;
+      margin-top: 2px;
+    }
 
     .app-container {
+      width: 100%;
       max-width: 1380px;
       margin: 0 auto;
       padding: 20px;
       display: grid;
-      grid-template-columns: 430px 1fr;
+      grid-template-columns: 430px minmax(0, 1fr);
       gap: 24px;
       align-items: start;
     }
 
     .form-panel {
+      width: 100%;
+      min-width: 0;
       background: var(--bg-card);
       border-radius: 14px;
-      padding: 24px;
+      padding: 22px;
       box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
       border: 1px solid var(--border-ui);
     }
 
-    .form-section-title { font-size: 15px; font-weight: 700; color: var(--brand-black); margin-bottom: 18px; }
-    .field-group { margin-bottom: 16px; }
-    .field-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-section-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--brand-black);
+      margin-bottom: 16px;
+    }
+
+    .field-group {
+      margin-bottom: 14px;
+      min-width: 0;
+    }
+
+    .field-row-2 {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 12px;
+    }
 
     .field-group label {
       display: block;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.5px;
@@ -121,15 +168,18 @@
 
     .field-group input {
       width: 100%;
-      height: 54px;
-      padding: 0 16px;
-      font-size: 17px;
+      min-width: 0;
+      height: 52px;
+      padding: 0 14px;
+      font-size: 16px; /* 16px evita zoom automático no iPhone */
       font-family: inherit;
       font-weight: 500;
       color: var(--brand-black);
       background: #F9FAFB;
       border: 2px solid #D1D5DB;
       border-radius: 12px;
+      -webkit-appearance: none;
+      appearance: none;
       transition: all 0.15s ease;
     }
 
@@ -140,14 +190,23 @@
       box-shadow: 0 0 0 4px rgba(200, 50, 50, 0.12);
     }
 
-    #input-placa { text-transform: uppercase; font-weight: 700; letter-spacing: 1.5px; }
+    #input-placa {
+      text-transform: uppercase;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+    }
 
-    .actions-stack { display: flex; flex-direction: column; gap: 12px; margin-top: 22px; }
+    .actions-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 20px;
+    }
 
     .btn {
       width: 100%;
-      min-height: 54px;
-      padding: 12px 20px;
+      min-height: 52px;
+      padding: 12px 18px;
       border-radius: 12px;
       font-family: inherit;
       font-size: 16px;
@@ -158,6 +217,8 @@
       justify-content: center;
       gap: 10px;
       border: none;
+      -webkit-appearance: none;
+      appearance: none;
       transition: transform 0.1s ease, background-color 0.15s ease;
     }
 
@@ -171,8 +232,8 @@
     .btn-outline:hover { background: #F3F4F6; }
 
     .logo-config-box {
-      margin-top: 22px;
-      padding-top: 18px;
+      margin-top: 20px;
+      padding-top: 16px;
       border-top: 1px dashed #D1D5DB;
       display: flex;
       align-items: center;
@@ -200,26 +261,49 @@
     #logo-file-input { display: none; }
 
     /* ==================== PRÉ-VISUALIZAÇÃO A4 ==================== */
-    .preview-panel { display: flex; flex-direction: column; align-items: center; width: 100%; }
+    .preview-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 100%;
+      min-width: 0;
+      padding-bottom: calc(20px + env(safe-area-inset-bottom));
+    }
+
     .preview-label {
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       color: #6B7280;
       margin-bottom: 12px;
       text-transform: uppercase;
       letter-spacing: 0.8px;
+      text-align: center;
     }
 
-    #preview-viewport { width: 100%; display: flex; justify-content: center; overflow: hidden; }
-    #preview-scale-wrapper { position: relative; }
+    #preview-viewport {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      overflow: hidden;
+    }
 
-    /* FOLHA A4 (794px x 1123px) */
+    /* Container com tamanho já escalado para nunca vazar no iPhone */
+    #preview-scale-wrapper {
+      position: relative;
+      overflow: hidden;
+      border-radius: 6px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.14);
+      background: #FFFFFF;
+    }
+
+    /* FOLHA A4 (794px x 1123px) posicionada de forma absoluta dentro do wrapper */
     #a4-sheet {
+      position: absolute;
+      top: 0;
+      left: 0;
       width: 794px;
       height: 1123px;
       background: #FFFFFF;
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.14);
-      position: relative;
       transform-origin: top left;
       display: flex;
       flex-direction: column;
@@ -428,29 +512,81 @@
       color: #374151;
     }
 
+    /* ==================== RESPONSIVIDADE TABLET E IPHONE ==================== */
     @media (max-width: 1024px) {
-      .app-container { grid-template-columns: 1fr; max-width: 760px; padding: 16px; }
+      .app-container {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 720px;
+        padding: 16px;
+        gap: 20px;
+      }
     }
 
     @media (max-width: 520px) {
-      .app-header { padding: 10px 16px; }
-      .app-header-logo { height: 38px; }
+      .app-header {
+        padding: calc(10px + env(safe-area-inset-top)) 14px 10px 14px;
+      }
+      .app-brand { gap: 10px; }
+      .app-header-logo { height: 34px; max-width: 120px; }
+      .app-title { padding-left: 10px; }
       .app-title h1 { font-size: 14px; }
-      .field-row-2 { grid-template-columns: 1fr; }
+      .app-title p { font-size: 11px; }
+
+      .app-container {
+        padding: 12px;
+        gap: 18px;
+      }
+
+      .form-panel {
+        padding: 16px;
+        border-radius: 12px;
+      }
+
+      .field-group input {
+        height: 48px;
+        padding: 0 12px;
+      }
+
+      .btn {
+        min-height: 48px;
+        font-size: 15px;
+      }
     }
 
+    /* ==================== IMPRESSÃO A4 PERFEITA ==================== */
     @page { size: A4 portrait; margin: 0; }
 
     @media print {
       * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
-      html, body { width: 210mm !important; height: 297mm !important; margin: 0 !important; padding: 0 !important; background: #FFF !important; overflow: hidden !important; }
+      html, body {
+        width: 210mm !important;
+        height: 297mm !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #FFF !important;
+        overflow: hidden !important;
+      }
       .app-header, .form-panel, .preview-label { display: none !important; }
       .app-container, .preview-panel, #preview-viewport, #preview-scale-wrapper {
-        display: block !important; width: 210mm !important; height: 297mm !important; max-width: none !important; margin: 0 !important; padding: 0 !important;
+        display: block !important;
+        width: 210mm !important;
+        height: 297mm !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        overflow: visible !important;
       }
       #a4-sheet {
-        width: 210mm !important; height: 297mm !important; transform: none !important; box-shadow: none !important;
-        margin: 0 !important; page-break-after: avoid !important; page-break-inside: avoid !important;
+        position: static !important;
+        width: 210mm !important;
+        height: 297mm !important;
+        transform: none !important;
+        box-shadow: none !important;
+        margin: 0 !important;
+        page-break-after: avoid !important;
+        page-break-inside: avoid !important;
       }
       .cover-pill-value.is-placeholder { visibility: hidden !important; }
     }
@@ -674,15 +810,21 @@
       [inputCarro, inputCor, inputAno, inputObs].forEach(el => el.addEventListener('input', updateAll));
 
       function fitPreview() {
-        const w = previewViewport.clientWidth;
-        if (!w) return;
-        const scale = Math.min(1, (w - 4) / A4_W);
+        const viewportW = previewViewport.clientWidth || (window.innerWidth - 24);
+        const safeW = Math.min(viewportW, window.innerWidth - 24);
+        if (safeW <= 0) return;
+
+        const scale = Math.min(1, safeW / A4_W);
         a4Sheet.style.transform = `scale(${scale})`;
-        previewScaleWrapper.style.width = `${Math.round(A4_W * scale)}px`;
-        previewScaleWrapper.style.height = `${Math.round(A4_H * scale)}px`;
+        previewScaleWrapper.style.width = `${Math.floor(A4_W * scale)}px`;
+        previewScaleWrapper.style.height = `${Math.floor(A4_H * scale)}px`;
       }
+
       window.addEventListener('resize', fitPreview);
-      window.addEventListener('orientationchange', () => setTimeout(fitPreview, 150));
+      window.addEventListener('orientationchange', () => setTimeout(fitPreview, 200));
+      if (typeof ResizeObserver !== 'undefined') {
+        new ResizeObserver(fitPreview).observe(previewViewport);
+      }
 
       function loadDefaultLogo() {
         coverLogoImg.onload = () => {
@@ -774,6 +916,7 @@
             windowHeight: A4_H,
             onclone: (doc) => {
               const s = doc.getElementById('a4-sheet');
+              s.style.position = 'static';
               s.style.transform = 'none';
               s.style.boxShadow = 'none';
               doc.querySelectorAll('.cover-pill-value.is-placeholder').forEach(el => el.style.visibility = 'hidden');
@@ -797,7 +940,7 @@
       });
 
       updateAll();
-      fitPreview();
+      requestAnimationFrame(fitPreview);
     })();
   </script>
 </body>
