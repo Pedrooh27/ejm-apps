@@ -1,0 +1,1429 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="EJM Anúncios" />
+    <meta name="theme-color" content="#FFFFFF" />
+    <title>EJM Car — Gerador de Anúncios</title>
+
+    <!-- Ícone do site e atalho na tela inicial (iPhone e Android) -->
+    <link rel="icon" type="image/png" href="./logo-ejm.png" />
+    <link rel="apple-touch-icon" href="./logo-ejm.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800;900&family=Montserrat:ital,wght@0,700;0,800;1,900&display=swap"
+      rel="stylesheet"
+    />
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"
+      defer
+    ></script>
+
+    <style>
+      :root {
+        --brand-red: #df281b;
+        --brand-red-dark: #b51e13;
+        --brand-black: #0d0d0d;
+        --bg-app: #f3f4f6;
+        --bg-card: #ffffff;
+        --border-ui: #e5e7eb;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      html,
+      body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+        font-family:
+          "Inter",
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          sans-serif;
+        background-color: var(--bg-app);
+        color: #1f2937;
+        min-height: 100vh;
+        -webkit-text-size-adjust: 100%;
+      }
+
+      /* Cabeçalho branco para destacar a logo oficial em preto e vermelho */
+      .app-header {
+        background: #ffffff;
+        color: var(--brand-black);
+        padding: calc(12px + env(safe-area-inset-top)) 20px 12px 20px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        border-bottom: 4px solid var(--brand-red);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        width: 100%;
+      }
+
+      .app-brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        min-width: 0;
+        flex: 1;
+      }
+
+      .app-header-logo {
+        height: 44px;
+        width: auto;
+        max-width: 150px;
+        object-fit: contain;
+        display: block;
+        flex-shrink: 0;
+      }
+
+      .app-brand-badge {
+        background: var(--brand-red);
+        color: #fff;
+        font-family: "Montserrat", sans-serif;
+        font-weight: 900;
+        font-style: italic;
+        font-size: 16px;
+        padding: 4px 10px;
+        border-radius: 6px;
+        display: none;
+        flex-shrink: 0;
+      }
+
+      .app-title {
+        border-left: 2px solid #e5e7eb;
+        padding-left: 12px;
+        min-width: 0;
+      }
+      .app-title h1 {
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--brand-black);
+        line-height: 1.2;
+      }
+      .app-title p {
+        font-size: 12px;
+        color: #6b7280;
+        margin-top: 2px;
+      }
+
+      .app-nav-btn {
+        background: var(--brand-red);
+        color: #ffffff;
+        text-decoration: none;
+        font-size: 13.5px;
+        font-weight: 700;
+        padding: 9px 14px;
+        min-height: 38px;
+        border-radius: 10px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        white-space: nowrap;
+        flex-shrink: 0;
+        box-shadow: 0 2px 8px rgba(223, 40, 27, 0.22);
+        transition:
+          transform 0.1s ease,
+          background-color 0.15s ease;
+      }
+      .app-nav-btn:hover {
+        background: var(--brand-red-dark);
+      }
+      .app-nav-btn:active {
+        transform: scale(0.97);
+      }
+
+      .app-container {
+        width: 100%;
+        max-width: 1380px;
+        margin: 0 auto;
+        padding: 20px;
+        display: grid;
+        grid-template-columns: 440px minmax(0, 1fr);
+        gap: 24px;
+        align-items: start;
+      }
+
+      .form-panel {
+        width: 100%;
+        min-width: 0;
+        background: var(--bg-card);
+        border-radius: 14px;
+        padding: 22px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        border: 1px solid var(--border-ui);
+      }
+
+      .form-section-title {
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--brand-black);
+        margin-bottom: 16px;
+      }
+
+      .field-group {
+        margin-bottom: 14px;
+        min-width: 0;
+      }
+
+      .field-row-2 {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 12px;
+      }
+
+      .field-group label {
+        display: block;
+        font-size: 12.5px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: #374151;
+        margin-bottom: 6px;
+      }
+
+      .field-group label span.optional-tag {
+        font-weight: 500;
+        text-transform: none;
+        color: #6b7280;
+        font-size: 12px;
+        letter-spacing: 0;
+      }
+
+      .field-group input,
+      .field-group textarea {
+        width: 100%;
+        min-width: 0;
+        padding: 12px 14px;
+        font-size: 16px; /* 16px evita zoom automático no iPhone */
+        font-family: inherit;
+        font-weight: 500;
+        color: var(--brand-black);
+        background: #f9fafb;
+        border: 2px solid #d1d5db;
+        border-radius: 12px;
+        -webkit-appearance: none;
+        appearance: none;
+        transition: all 0.15s ease;
+      }
+
+      .field-group input {
+        height: 50px;
+      }
+      .field-group textarea {
+        min-height: 74px;
+        resize: vertical;
+      }
+
+      .field-group input:focus,
+      .field-group textarea:focus {
+        outline: none;
+        background: #fff;
+        border-color: var(--brand-red);
+        box-shadow: 0 0 0 4px rgba(223, 40, 27, 0.12);
+      }
+
+      /* Botão de upload da foto do carro */
+      .photo-upload-box {
+        border: 2px dashed #cbd5e1;
+        border-radius: 12px;
+        padding: 14px;
+        background: #f8fafc;
+        text-align: center;
+        margin-bottom: 16px;
+      }
+
+      .photo-upload-box input[type="file"] {
+        display: none;
+      }
+
+      .btn-photo {
+        width: 100%;
+        min-height: 48px;
+        background: #1e293b;
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        font-family: inherit;
+        font-size: 15px;
+        font-weight: 700;
+        cursor: pointer;
+        -webkit-appearance: none;
+        appearance: none;
+        transition:
+          transform 0.1s ease,
+          background-color 0.15s ease;
+      }
+      .btn-photo:hover {
+        background: #0f172a;
+      }
+      .btn-photo:active {
+        transform: scale(0.98);
+      }
+
+      .photo-controls {
+        margin-top: 12px;
+        display: none;
+        text-align: left;
+      }
+      .photo-controls.is-visible {
+        display: block;
+      }
+      .photo-controls label {
+        font-size: 12px;
+        font-weight: 600;
+        color: #475569;
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 4px;
+      }
+      .photo-controls input[type="range"] {
+        width: 100%;
+        accent-color: var(--brand-red);
+        height: 28px;
+      }
+
+      .actions-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 20px;
+      }
+
+      .btn {
+        width: 100%;
+        min-height: 52px;
+        padding: 12px 18px;
+        border-radius: 12px;
+        font-family: inherit;
+        font-size: 16px;
+        font-weight: 700;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        border: none;
+        -webkit-appearance: none;
+        appearance: none;
+        transition:
+          transform 0.1s ease,
+          background-color 0.15s ease;
+      }
+
+      .btn:active {
+        transform: scale(0.98);
+      }
+      .btn:disabled {
+        opacity: 0.65;
+        cursor: wait;
+      }
+      .btn-primary {
+        background: var(--brand-red);
+        color: #fff;
+      }
+      .btn-primary:hover {
+        background: var(--brand-red-dark);
+      }
+      .btn-outline {
+        background: #fff;
+        color: #374151;
+        border: 2px solid #d1d5db;
+      }
+      .btn-outline:hover {
+        background: #f3f4f6;
+      }
+
+      .logo-config-box {
+        margin-top: 20px;
+        padding-top: 16px;
+        border-top: 1px dashed #d1d5db;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      .logo-config-info {
+        font-size: 12px;
+        color: #6b7280;
+      }
+      .logo-config-info strong {
+        display: block;
+        color: #374151;
+        font-size: 13px;
+      }
+      .logo-config-actions {
+        display: flex;
+        gap: 8px;
+      }
+
+      .btn-small {
+        min-height: 36px;
+        padding: 6px 12px;
+        font-size: 13px;
+        font-weight: 600;
+        border-radius: 8px;
+        cursor: pointer;
+        border: 1px solid #d1d5db;
+        background: #f9fafb;
+        color: #374151;
+      }
+      .btn-small-danger {
+        color: #b91c1c;
+        border-color: #fecaca;
+        background: #fef2f2;
+      }
+      #logo-file-input {
+        display: none;
+      }
+
+      /* ==================== PRÉ-VISUALIZAÇÃO 1080x1080 ==================== */
+      .preview-panel {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        min-width: 0;
+        padding-bottom: calc(20px + env(safe-area-inset-bottom));
+      }
+
+      .preview-label {
+        font-size: 12.5px;
+        font-weight: 600;
+        color: #6b7280;
+        margin-bottom: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        text-align: center;
+      }
+
+      #preview-viewport {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        overflow: hidden;
+      }
+
+      /* Container com tamanho já escalado para nunca vazar no iPhone */
+      #preview-scale-wrapper {
+        position: relative;
+        overflow: hidden;
+        border-radius: 8px;
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.16);
+        background: #fafafa;
+      }
+
+      /* ARTE DO POST (1080px x 1080px) posicionada de forma absoluta dentro do wrapper */
+      #post-canvas {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 1080px;
+        height: 1080px;
+        background: #fafafa;
+        transform-origin: top left;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+      }
+
+      /* Faixas finas no topo (esquerda e direita) */
+      .top-stripe-left {
+        position: absolute;
+        top: 135px;
+        left: 0;
+        width: 118px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .top-stripe-left span:first-child {
+        height: 5px;
+        background: var(--brand-red);
+        width: 100%;
+        clip-path: polygon(0 0, 100% 0, calc(100% - 4px) 100%, 0 100%);
+      }
+      .top-stripe-left span:last-child {
+        height: 12px;
+        background: var(--brand-red);
+        width: 96%;
+        clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 100%, 0 100%);
+      }
+
+      .top-stripe-right {
+        position: absolute;
+        top: 135px;
+        right: 0;
+        width: 118px;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-end;
+        gap: 4px;
+      }
+      .top-stripe-right span:first-child {
+        height: 5px;
+        background: var(--brand-red);
+        width: 96%;
+        clip-path: polygon(4px 0, 100% 0, 100% 100%, 0 100%);
+      }
+      .top-stripe-right span:last-child {
+        height: 12px;
+        background: var(--brand-red);
+        width: 100%;
+        clip-path: polygon(9px 0, 100% 0, 100% 100%, 0 100%);
+      }
+
+      /* Faixas grossas laterais no meio */
+      .mid-stripe-left {
+        position: absolute;
+        top: 465px;
+        left: 0;
+        width: 180px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        z-index: 1;
+      }
+      .mid-stripe-left span:first-child {
+        height: 28px;
+        background: var(--brand-red);
+      }
+      .mid-stripe-left span:last-child {
+        height: 84px;
+        background: var(--brand-red);
+      }
+
+      .mid-stripe-right {
+        position: absolute;
+        top: 465px;
+        right: 0;
+        width: 180px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        z-index: 1;
+      }
+      .mid-stripe-right span:first-child {
+        height: 28px;
+        background: var(--brand-red);
+      }
+      .mid-stripe-right span:last-child {
+        height: 84px;
+        background: var(--brand-red);
+        clip-path: polygon(0 0, 100% 0, 100% 100%, 18px 100%);
+      }
+
+      /* 1. LOGO NO TOPO */
+      .post-header {
+        height: 195px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding-top: 26px;
+        z-index: 2;
+      }
+
+      #post-logo-img {
+        max-width: 440px;
+        max-height: 155px;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        display: none;
+      }
+
+      .logo-placeholder {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        user-select: none;
+      }
+      .logo-placeholder-main {
+        font-family: "Montserrat", sans-serif;
+        font-weight: 900;
+        font-style: italic;
+        font-size: 74px;
+        line-height: 0.9;
+        color: #111;
+      }
+      .logo-placeholder-sub {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        margin-top: 6px;
+      }
+      .logo-placeholder-bars {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+      }
+      .logo-placeholder-bars span:first-child {
+        height: 4px;
+        background: var(--brand-red);
+        transform: skewX(-18deg);
+      }
+      .logo-placeholder-bars span:last-child {
+        height: 10px;
+        background: var(--brand-red);
+        transform: skewX(-18deg);
+      }
+      .logo-placeholder-car {
+        font-family: "Montserrat", sans-serif;
+        font-weight: 900;
+        font-style: italic;
+        font-size: 24px;
+        letter-spacing: 3px;
+        color: var(--brand-red);
+      }
+      .logo-placeholder-slogan {
+        font-size: 13px;
+        color: #374151;
+        margin-top: 6px;
+        font-weight: 500;
+      }
+
+      /* 2. FOTO CENTRAL DO CARRO */
+      .post-photo-frame {
+        width: 740px;
+        height: 515px;
+        margin: 0 auto;
+        border-radius: 56px;
+        overflow: hidden;
+        background: #e5e7eb;
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+      }
+
+      #post-car-photo {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: 50% 50%;
+        display: none;
+      }
+
+      .photo-empty-state {
+        text-align: center;
+        color: #6b7280;
+        padding: 32px;
+      }
+      .photo-empty-state strong {
+        display: block;
+        font-size: 26px;
+        color: #374151;
+        margin-bottom: 8px;
+      }
+      .photo-empty-state span {
+        font-size: 18px;
+      }
+
+      /* 3. BLOCO DE INFORMAÇÕES + PREÇO */
+      .post-info-band {
+        padding: 22px 26px 18px 26px;
+        display: grid;
+        grid-template-columns: 1fr 545px;
+        gap: 20px;
+        align-items: end;
+        z-index: 2;
+      }
+
+      .post-details-col {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        gap: 6px;
+      }
+
+      #post-model {
+        font-family: "Anton", "Montserrat", sans-serif;
+        font-size: 54px;
+        line-height: 1;
+        text-transform: uppercase;
+        color: #111111;
+        letter-spacing: 0.5px;
+      }
+
+      #post-desc {
+        font-size: 24px;
+        font-weight: 700;
+        color: #1f2937;
+        line-height: 1.2;
+        min-height: 28px;
+      }
+
+      .post-specs-ribbon {
+        margin-top: 8px;
+        background: linear-gradient(90deg, #b51e13 0%, #df281b 100%);
+        color: #ffffff;
+        font-size: 23px;
+        font-weight: 700;
+        padding: 11px 28px 11px 22px;
+        clip-path: polygon(0 0, 100% 0, calc(100% - 18px) 100%, 0 100%);
+        display: inline-block;
+        width: fit-content;
+        min-width: 350px;
+      }
+
+      /* Bloco de Preço Inclinado */
+      .post-price-box {
+        background: var(--brand-red);
+        padding: 18px 24px 16px 42px;
+        clip-path: polygon(34px 0, 100% 0, 100% 100%, 0 100%);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 162px;
+      }
+
+      .post-price-main-row {
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        line-height: 0.95;
+      }
+
+      #post-price {
+        font-family: "Anton", "Montserrat", sans-serif;
+        font-size: 86px;
+        color: #ffffff;
+        letter-spacing: 1px;
+        text-shadow:
+          -3px -3px 0 #111,
+          3px -3px 0 #111,
+          -3px 3px 0 #111,
+          3px 3px 0 #111,
+          0px 4px 0 #111;
+      }
+
+      #post-cents {
+        font-family: "Inter", sans-serif;
+        font-size: 34px;
+        font-weight: 800;
+        color: #ffffff;
+        margin-left: 6px;
+        margin-top: 6px;
+        text-shadow: 0 2px 3px rgba(0, 0, 0, 0.35);
+      }
+
+      #post-fipe {
+        margin-top: 6px;
+        font-size: 26px;
+        font-weight: 800;
+        color: #111111;
+        text-align: center;
+        display: none;
+      }
+      #post-fipe.is-visible {
+        display: block;
+      }
+
+      /* 4. RODAPÉ PRETO */
+      .post-footer {
+        height: 118px;
+        background: var(--brand-black);
+        padding: 0 36px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        z-index: 2;
+      }
+
+      .footer-whatsapp {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .footer-whatsapp-text {
+        display: flex;
+        flex-direction: column;
+        line-height: 1.05;
+      }
+
+      .footer-cta {
+        font-size: 30px;
+        font-weight: 800;
+        color: #ffffff;
+      }
+
+      #post-phone {
+        font-size: 40px;
+        font-weight: 900;
+        color: var(--brand-red);
+        letter-spacing: 0.5px;
+      }
+
+      .footer-location {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      #post-city {
+        font-size: 52px;
+        font-weight: 800;
+        color: #ffffff;
+        letter-spacing: -0.5px;
+      }
+
+      /* ==================== RESPONSIVIDADE TABLET E IPHONE ==================== */
+      @media (max-width: 1024px) {
+        .app-container {
+          grid-template-columns: minmax(0, 1fr);
+          max-width: 720px;
+          padding: 16px;
+          gap: 20px;
+        }
+      }
+
+      @media (max-width: 520px) {
+        .app-header {
+          padding: calc(10px + env(safe-area-inset-top)) 12px 10px 12px;
+          gap: 8px;
+        }
+        .app-brand {
+          gap: 8px;
+        }
+        .app-header-logo {
+          height: 30px;
+          max-width: 96px;
+        }
+        .app-title {
+          padding-left: 8px;
+          overflow: hidden;
+        }
+        .app-title h1 {
+          font-size: 13px;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+        .app-title p {
+          font-size: 10.5px;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+        .app-nav-btn {
+          font-size: 12.5px;
+          padding: 7px 11px;
+          min-height: 36px;
+          border-radius: 8px;
+        }
+
+        .app-container {
+          padding: 12px;
+          gap: 18px;
+        }
+
+        .form-panel {
+          padding: 16px;
+          border-radius: 12px;
+        }
+
+        .field-row-2 {
+          grid-template-columns: minmax(0, 1fr);
+        }
+
+        .field-group input {
+          height: 48px;
+          padding: 0 12px;
+        }
+
+        .btn {
+          min-height: 48px;
+          font-size: 15px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="app-brand">
+        <img
+          id="header-logo-img"
+          class="app-header-logo"
+          src="./logo-ejm.png"
+          alt="EJM Car"
+          onerror="
+            this.style.display = 'none';
+            document.getElementById('header-badge-fallback').style.display =
+              'block';
+          "
+        />
+        <div id="header-badge-fallback" class="app-brand-badge">EJM CAR</div>
+        <div class="app-title">
+          <h1>Gerador de Anúncios</h1>
+          <p>Post 1080×1080 • Instagram e WhatsApp</p>
+        </div>
+      </div>
+      <a href="./index.html" class="app-nav-btn">← Capa</a>
+    </header>
+
+    <main class="app-container">
+      <section class="form-panel">
+        <div class="form-section-title">Dados do Anúncio</div>
+
+        <!-- Foto do Carro -->
+        <div class="photo-upload-box">
+          <input type="file" id="car-photo-input" accept="image/*" />
+          <button type="button" class="btn-photo" id="btn-choose-photo">
+            Escolher Foto do Carro
+          </button>
+          <div class="photo-controls" id="photo-controls">
+            <label for="photo-pos-y"
+              >Ajustar altura da foto <span id="photo-pos-val">50%</span></label
+            >
+            <input type="range" id="photo-pos-y" min="0" max="100" value="50" />
+          </div>
+        </div>
+
+        <form id="ad-form" autocomplete="off" onsubmit="return false;">
+          <div class="field-group">
+            <label for="input-model">Modelo do Carro</label>
+            <input
+              type="text"
+              id="input-model"
+              placeholder="Ex: HONDA CITY"
+              maxlength="32"
+            />
+          </div>
+
+          <div class="field-group">
+            <label for="input-desc">Detalhes / Opcionais</label>
+            <textarea
+              id="input-desc"
+              placeholder="Ex: Câmbio manual, direção hidráulica, ar condicionado..."
+              maxlength="110"
+            ></textarea>
+          </div>
+
+          <div class="field-row-2">
+            <div class="field-group">
+              <label for="input-ano">Ano</label>
+              <input
+                type="text"
+                id="input-ano"
+                placeholder="Ex: 2013"
+                maxlength="10"
+                inputmode="numeric"
+              />
+            </div>
+            <div class="field-group">
+              <label for="input-km">Quilometragem</label>
+              <input
+                type="text"
+                id="input-km"
+                placeholder="Ex: 112 mil"
+                maxlength="18"
+              />
+            </div>
+          </div>
+
+          <div class="field-row-2">
+            <div class="field-group">
+              <label for="input-price">Valor (sem centavos)</label>
+              <input
+                type="text"
+                id="input-price"
+                placeholder="Ex: 47.900"
+                maxlength="12"
+                inputmode="numeric"
+              />
+            </div>
+            <div class="field-group">
+              <label for="input-fipe"
+                >Texto FIPE <span class="optional-tag">(opcional)</span></label
+              >
+              <input
+                type="text"
+                id="input-fipe"
+                placeholder="Ex: Abaixo da Fipe R$ 51.900,00"
+                maxlength="40"
+              />
+            </div>
+          </div>
+
+          <div class="field-row-2">
+            <div class="field-group">
+              <label for="input-phone">WhatsApp</label>
+              <input
+                type="text"
+                id="input-phone"
+                value="11 97386-0814"
+                maxlength="20"
+              />
+            </div>
+            <div class="field-group">
+              <label for="input-city">Cidade</label>
+              <input
+                type="text"
+                id="input-city"
+                value="Jundiaí-SP"
+                maxlength="22"
+              />
+            </div>
+          </div>
+
+          <div class="actions-stack">
+            <button type="button" class="btn btn-primary" id="btn-download-png">
+              <span id="btn-download-text">Baixar Anúncio (PNG)</span>
+            </button>
+            <button type="button" class="btn btn-outline" id="btn-clear">
+              Limpar Campos
+            </button>
+          </div>
+        </form>
+
+        <div class="logo-config-box">
+          <div class="logo-config-info">
+            <strong>Logo da EJM Car</strong>
+            <span id="logo-status">Logo oficial padrão ativa</span>
+          </div>
+          <div class="logo-config-actions">
+            <input
+              type="file"
+              id="logo-file-input"
+              accept="image/png, image/jpeg, image/webp"
+            />
+            <button type="button" class="btn-small" id="btn-upload-logo">
+              Trocar Logo
+            </button>
+            <button
+              type="button"
+              class="btn-small btn-small-danger"
+              id="btn-remove-logo"
+              style="display: none"
+            >
+              Restaurar Padrão
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section class="preview-panel">
+        <div class="preview-label">Pré-visualização do Anúncio (1080 × 1080)</div>
+        <div id="preview-viewport">
+          <div id="preview-scale-wrapper">
+            <div id="post-canvas">
+              <!-- Faixas decorativas -->
+              <div class="top-stripe-left" aria-hidden="true">
+                <span></span><span></span>
+              </div>
+              <div class="top-stripe-right" aria-hidden="true">
+                <span></span><span></span>
+              </div>
+              <div class="mid-stripe-left" aria-hidden="true">
+                <span></span><span></span>
+              </div>
+              <div class="mid-stripe-right" aria-hidden="true">
+                <span></span><span></span>
+              </div>
+
+              <!-- 1. Logo -->
+              <div class="post-header">
+                <img id="post-logo-img" alt="Logo EJM Car" />
+                <div class="logo-placeholder" id="post-logo-placeholder">
+                  <div class="logo-placeholder-main">EJM</div>
+                  <div class="logo-placeholder-sub">
+                    <div class="logo-placeholder-bars">
+                      <span></span><span></span>
+                    </div>
+                    <div class="logo-placeholder-car">CAR</div>
+                  </div>
+                  <div class="logo-placeholder-slogan">
+                    Conectando você ao carro dos seus sonhos
+                  </div>
+                </div>
+              </div>
+
+              <!-- 2. Foto Central -->
+              <div class="post-photo-frame">
+                <img id="post-car-photo" alt="Foto do veículo" />
+                <div class="photo-empty-state" id="photo-empty-state">
+                  <strong>Foto do Veículo</strong>
+                  <span>Toque em "Escolher Foto do Carro" ao lado</span>
+                </div>
+              </div>
+
+              <!-- 3. Informações + Preço -->
+              <div class="post-info-band">
+                <div class="post-details-col">
+                  <div id="post-model">MARCA E MODELO</div>
+                  <div id="post-desc">Câmbio manual ou automático</div>
+                  <div class="post-specs-ribbon" id="post-specs">Ano e Km</div>
+                </div>
+
+                <div class="post-price-box">
+                  <div class="post-price-main-row">
+                    <span id="post-price">R$ 00.000</span>
+                    <span id="post-cents">,00</span>
+                  </div>
+                  <div id="post-fipe"></div>
+                </div>
+              </div>
+
+              <!-- 4. Rodapé -->
+              <div class="post-footer">
+                <div class="footer-whatsapp">
+                  <svg width="64" height="64" viewBox="0 0 32 32" fill="none">
+                    <circle cx="16" cy="16" r="15" fill="#FFFFFF" />
+                    <path
+                      d="M16 5.5C10.2 5.5 5.5 10.2 5.5 16C5.5 18 6.1 19.9 7.1 21.5L5.8 26.2L10.7 24.9C12.2 25.8 14 26.4 16 26.4C21.8 26.4 26.5 21.7 26.5 16C26.5 10.2 21.8 5.5 16 5.5ZM22.1 20.3C21.8 21.1 20.6 21.8 19.8 21.9C19.1 22 18.3 22.1 17.4 21.8C16.8 21.6 16.1 21.4 15.1 20.9C11.7 19.4 9.5 16 9.3 15.7C9.1 15.5 7.9 13.8 7.9 12.1C7.9 10.4 8.8 9.6 9.1 9.2C9.4 8.9 9.8 8.8 10.1 8.8H10.8C11 8.8 11.3 8.8 11.6 9.5C11.9 10.2 12.6 12 12.7 12.2C12.8 12.4 12.9 12.6 12.7 12.9C12.5 13.2 12.4 13.4 12.2 13.7C12 13.9 11.7 14.2 11.5 14.4C11.3 14.6 11.1 14.9 11.3 15.3C11.6 15.7 12.4 17.1 13.7 18.2C15.3 19.6 16.6 20 17 20.2C17.4 20.4 17.7 20.3 18 20C18.3 19.7 19.1 18.7 19.4 18.2C19.7 17.8 20 17.9 20.4 18C20.8 18.2 22.6 19.1 23 19.3C23.4 19.5 23.6 19.6 23.7 19.8C23.8 20 23.8 20.9 22.1 20.3Z"
+                      fill="#0D0D0D"
+                    />
+                  </svg>
+                  <div class="footer-whatsapp-text">
+                    <span class="footer-cta">Compre agora!</span>
+                    <span id="post-phone">11 97386-0814</span>
+                  </div>
+                </div>
+
+                <div class="footer-location">
+                  <svg width="54" height="54" viewBox="0 0 24 24" fill="none">
+                    <path
+                      d="M12 2C8.13 2 5 5.13 5 9C5 14.25 12 22 12 22C12 22 19 14.25 19 9C19 5.13 15.87 2 12 2ZM12 11.5C10.62 11.5 9.5 10.38 9.5 9C9.5 7.62 10.62 6.5 12 6.5C13.38 6.5 14.5 7.62 14.5 9C14.5 10.38 13.38 11.5 12 11.5Z"
+                      fill="#DF281B"
+                    />
+                  </svg>
+                  <span id="post-city">Jundiaí-SP</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      (function () {
+        "use strict";
+        const STORAGE_LOGO_KEY = "ejm_car_official_logo_v1";
+        const DEFAULT_LOGO_PATH = "./logo-ejm.png";
+        const POST_SIZE = 1080;
+
+        const inputModel = document.getElementById("input-model");
+        const inputDesc = document.getElementById("input-desc");
+        const inputAno = document.getElementById("input-ano");
+        const inputKm = document.getElementById("input-km");
+        const inputPrice = document.getElementById("input-price");
+        const inputFipe = document.getElementById("input-fipe");
+        const inputPhone = document.getElementById("input-phone");
+        const inputCity = document.getElementById("input-city");
+
+        const postModel = document.getElementById("post-model");
+        const postDesc = document.getElementById("post-desc");
+        const postSpecs = document.getElementById("post-specs");
+        const postPrice = document.getElementById("post-price");
+        const postFipe = document.getElementById("post-fipe");
+        const postPhone = document.getElementById("post-phone");
+        const postCity = document.getElementById("post-city");
+
+        const carPhotoInput = document.getElementById("car-photo-input");
+        const btnChoosePhoto = document.getElementById("btn-choose-photo");
+        const postCarPhoto = document.getElementById("post-car-photo");
+        const photoEmptyState = document.getElementById("photo-empty-state");
+        const photoControls = document.getElementById("photo-controls");
+        const photoPosY = document.getElementById("photo-pos-y");
+        const photoPosVal = document.getElementById("photo-pos-val");
+
+        const logoFileInput = document.getElementById("logo-file-input");
+        const btnUploadLogo = document.getElementById("btn-upload-logo");
+        const btnRemoveLogo = document.getElementById("btn-remove-logo");
+        const logoStatus = document.getElementById("logo-status");
+        const postLogoImg = document.getElementById("post-logo-img");
+        const postLogoPlaceholder = document.getElementById(
+          "post-logo-placeholder",
+        );
+        const headerLogoImg = document.getElementById("header-logo-img");
+        const headerBadgeFallback = document.getElementById(
+          "header-badge-fallback",
+        );
+
+        const btnDownloadPng = document.getElementById("btn-download-png");
+        const btnDownloadText = document.getElementById("btn-download-text");
+        const btnClear = document.getElementById("btn-clear");
+        const previewViewport = document.getElementById("preview-viewport");
+        const previewScaleWrapper = document.getElementById(
+          "preview-scale-wrapper",
+        );
+        const postCanvas = document.getElementById("post-canvas");
+
+        function updateAll() {
+          const model = inputModel.value.trim() || "MARCA E MODELO";
+          postModel.textContent = model;
+          postModel.style.fontSize = model.length > 18 ? "42px" : "54px";
+
+          const desc =
+            inputDesc.value.trim() || "Câmbio manual ou automático";
+          postDesc.textContent = desc;
+          postDesc.style.fontSize = desc.length > 55 ? "20px" : "24px";
+
+          const ano = inputAno.value.trim();
+          const km = inputKm.value.trim();
+          if (ano && km) {
+            postSpecs.textContent = `Ano: ${ano}   Km: ${km}`;
+          } else if (ano) {
+            postSpecs.textContent = `Ano: ${ano}`;
+          } else if (km) {
+            postSpecs.textContent = `Km: ${km}`;
+          } else {
+            postSpecs.textContent = "Ano e Km";
+          }
+
+          const rawPrice = inputPrice.value.trim();
+          const formattedPrice = rawPrice
+            ? rawPrice.startsWith("R$")
+              ? rawPrice
+              : `R$ ${rawPrice}`
+            : "R$ 00.000";
+          postPrice.textContent = formattedPrice;
+          postPrice.style.fontSize =
+            formattedPrice.length > 10 ? "72px" : "86px";
+
+          const fipe = inputFipe.value.trim();
+          postFipe.textContent = fipe;
+          postFipe.classList.toggle("is-visible", !!fipe);
+
+          postPhone.textContent = inputPhone.value.trim() || "11 97386-0814";
+          postCity.textContent = inputCity.value.trim() || "Jundiaí-SP";
+        }
+
+        [
+          inputModel,
+          inputDesc,
+          inputAno,
+          inputKm,
+          inputPrice,
+          inputFipe,
+          inputPhone,
+          inputCity,
+        ].forEach((el) => {
+          el.addEventListener("input", updateAll);
+        });
+
+        // Foto do carro
+        btnChoosePhoto.addEventListener("click", () => carPhotoInput.click());
+        carPhotoInput.addEventListener("change", (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            postCarPhoto.src = ev.target.result;
+            postCarPhoto.style.display = "block";
+            photoEmptyState.style.display = "none";
+            photoControls.classList.add("is-visible");
+          };
+          reader.readAsDataURL(file);
+        });
+
+        photoPosY.addEventListener("input", () => {
+          photoPosVal.textContent = photoPosY.value + "%";
+          postCarPhoto.style.objectPosition = `50% ${photoPosY.value}%`;
+        });
+
+        // Escala responsiva (isolada para nunca gerar rolagem lateral no iPhone)
+        function fitPreview() {
+          const viewportW =
+            previewViewport.clientWidth || window.innerWidth - 24;
+          const safeW = Math.min(viewportW, window.innerWidth - 24);
+          if (safeW <= 0) return;
+
+          const scale = Math.min(0.72, safeW / POST_SIZE);
+          postCanvas.style.transform = `scale(${scale})`;
+          previewScaleWrapper.style.width = `${Math.floor(POST_SIZE * scale)}px`;
+          previewScaleWrapper.style.height = `${Math.floor(POST_SIZE * scale)}px`;
+        }
+
+        window.addEventListener("resize", fitPreview);
+        window.addEventListener("orientationchange", () =>
+          setTimeout(fitPreview, 200),
+        );
+        if (typeof ResizeObserver !== "undefined") {
+          new ResizeObserver(fitPreview).observe(previewViewport);
+        }
+
+        // Logo (carrega ./logo-ejm.png por padrão e compartilha localStorage com a capa)
+        function loadDefaultLogo() {
+          postLogoImg.onload = () => {
+            postLogoImg.style.display = "block";
+            postLogoPlaceholder.style.display = "none";
+            logoStatus.textContent = "Logo oficial padrão ativa";
+          };
+          postLogoImg.onerror = () => {
+            postLogoImg.style.display = "none";
+            postLogoPlaceholder.style.display = "flex";
+            logoStatus.textContent =
+              'Coloque "logo-ejm.png" na pasta ou envie abaixo';
+          };
+          postLogoImg.src = DEFAULT_LOGO_PATH;
+          headerLogoImg.src = DEFAULT_LOGO_PATH;
+          headerLogoImg.style.display = "block";
+          headerBadgeFallback.style.display = "none";
+          btnRemoveLogo.style.display = "none";
+        }
+
+        function applyLogo(dataUrl) {
+          if (dataUrl) {
+            postLogoImg.onload = null;
+            postLogoImg.onerror = null;
+            postLogoImg.src = dataUrl;
+            postLogoImg.style.display = "block";
+            postLogoPlaceholder.style.display = "none";
+            headerLogoImg.src = dataUrl;
+            headerLogoImg.style.display = "block";
+            headerBadgeFallback.style.display = "none";
+            btnRemoveLogo.style.display = "inline-flex";
+            logoStatus.textContent = "Logo personalizada salva no navegador";
+          } else {
+            loadDefaultLogo();
+          }
+        }
+
+        let savedLogo = null;
+        try {
+          savedLogo = localStorage.getItem(STORAGE_LOGO_KEY);
+        } catch (e) {}
+        applyLogo(savedLogo);
+
+        btnUploadLogo.addEventListener("click", () => logoFileInput.click());
+        logoFileInput.addEventListener("change", (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            const img = new Image();
+            img.onload = () => {
+              const max = 900;
+              let w = img.width,
+                h = img.height;
+              if (w > max || h > max) {
+                const r = Math.min(max / w, max / h);
+                w = Math.round(w * r);
+                h = Math.round(h * r);
+              }
+              const c = document.createElement("canvas");
+              c.width = w;
+              c.height = h;
+              c.getContext("2d").drawImage(img, 0, 0, w, h);
+              const url = c.toDataURL("image/png");
+              try {
+                localStorage.setItem(STORAGE_LOGO_KEY, url);
+              } catch (err) {}
+              applyLogo(url);
+            };
+            img.src = ev.target.result;
+          };
+          reader.readAsDataURL(file);
+          logoFileInput.value = "";
+        });
+
+        btnRemoveLogo.addEventListener("click", () => {
+          try {
+            localStorage.removeItem(STORAGE_LOGO_KEY);
+          } catch (e) {}
+          applyLogo(null);
+        });
+
+        // Download PNG 1080x1080
+        btnDownloadPng.addEventListener("click", async () => {
+          if (typeof html2canvas === "undefined") {
+            alert("Aguarde carregar ou verifique a internet.");
+            return;
+          }
+          btnDownloadPng.disabled = true;
+          btnDownloadText.textContent = "Gerando Anúncio...";
+          try {
+            const canvas = await html2canvas(postCanvas, {
+              scale: 1,
+              useCORS: true,
+              backgroundColor: "#FAFAFA",
+              width: POST_SIZE,
+              height: POST_SIZE,
+              windowWidth: POST_SIZE,
+              windowHeight: POST_SIZE,
+              onclone: (doc) => {
+                const s = doc.getElementById("post-canvas");
+                s.style.position = "static";
+                s.style.transform = "none";
+                s.style.boxShadow = "none";
+              },
+            });
+            const clean = (s) =>
+              s
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "")
+                .replace(/[^a-zA-Z0-9]+/g, "_")
+                .replace(/^_|_$/g, "");
+            const name = `Anuncio_EJM_${clean(inputModel.value) || "Veiculo"}.png`;
+            const a = document.createElement("a");
+            a.download = name;
+            a.href = canvas.toDataURL("image/png");
+            a.click();
+          } catch (err) {
+            alert("Erro ao gerar a imagem.");
+          } finally {
+            btnDownloadPng.disabled = false;
+            btnDownloadText.textContent = "Baixar Anúncio (PNG)";
+          }
+        });
+
+        btnClear.addEventListener("click", () => {
+          [
+            inputModel,
+            inputDesc,
+            inputAno,
+            inputKm,
+            inputPrice,
+            inputFipe,
+          ].forEach((el) => (el.value = ""));
+          postCarPhoto.removeAttribute("src");
+          postCarPhoto.style.display = "none";
+          photoEmptyState.style.display = "block";
+          photoControls.classList.remove("is-visible");
+          photoPosY.value = 50;
+          photoPosVal.textContent = "50%";
+          postCarPhoto.style.objectPosition = "50% 50%";
+          carPhotoInput.value = "";
+          updateAll();
+          inputModel.focus();
+        });
+
+        updateAll();
+        requestAnimationFrame(fitPreview);
+      })();
+    </script>
+  </body>
+</html>
