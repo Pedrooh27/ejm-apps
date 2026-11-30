@@ -553,8 +553,87 @@
       }
     }
 
-    /* ==================== IMPRESSÃO A4 PERFEITA ==================== */
-    @page { size: A4 portrait; margin: 0; }
+/* ==================== IMPRESSÃO A4 PERFEITA (1 PÁGINA NO IPHONE E ANDROID) ==================== */
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    @media print {
+      *, *::before, *::after {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      html, body {
+        width: 100% !important;
+        height: auto !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: #FFFFFF !important;
+        overflow: hidden !important;
+      }
+
+      .app-header,
+      .form-panel,
+      .preview-label {
+        display: none !important;
+      }
+
+      .app-container,
+      .preview-panel,
+      #preview-viewport,
+      #preview-scale-wrapper {
+        display: block !important;
+        width: 100% !important;
+        height: auto !important;
+        max-width: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        overflow: hidden !important;
+      }
+
+      #a4-sheet {
+        position: relative !important; /* Mantém as faixas vermelhas presas dentro da folha */
+        width: 100% !important;
+        height: 265mm !important;      /* Cabe em 1 página mesmo com a margem padrão do Safari no iPhone */
+        max-height: 265mm !important;
+        transform: none !important;
+        box-shadow: none !important;
+        margin: 0 auto !important;
+        padding: 20mm 14mm 20mm 14mm !important;
+        overflow: hidden !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+        break-after: avoid !important;
+        page-break-after: avoid !important;
+      }
+
+      .stripe-top-left {
+        top: 4mm !important;
+      }
+
+      .stripe-bottom-right {
+        bottom: 4mm !important;
+      }
+
+      .cover-header {
+        margin-bottom: 18mm !important;
+      }
+
+      #cover-logo-img {
+        max-width: 100% !important;
+        max-height: 145px !important;
+      }
+
+      .cover-pill-value.is-placeholder {
+        visibility: hidden !important;
+      }
+    }
+  </style>
 
     @media print {
       * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
