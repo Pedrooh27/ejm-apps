@@ -554,7 +554,7 @@
     }
 
 /* ==================== IMPRESSÃO A4 PERFEITA (1 PÁGINA NO IPHONE E ANDROID) ==================== */
-@page {
+    @page {
       size: A4 portrait;
       margin: 0;
     }
@@ -566,8 +566,8 @@
       }
 
       html, body {
-        width: 100% !important;
-        height: 100% !important;
+        width: 210mm !important;
+        height: auto !important;
         min-height: 0 !important;
         margin: 0 !important;
         padding: 0 !important;
@@ -586,8 +586,8 @@
       #preview-viewport,
       #preview-scale-wrapper {
         display: block !important;
-        width: 100% !important;
-        height: 100% !important;
+        width: 210mm !important;
+        height: auto !important;
         max-width: none !important;
         margin: 0 !important;
         padding: 0 !important;
@@ -597,42 +597,46 @@
       }
 
       #a4-sheet {
-        position: fixed !important;
-        inset: 0 !important;
-        width: 100% !important;
-        height: 100% !important;
+        position: relative !important;
+        top: auto !important;
+        left: auto !important;
+        width: 210mm !important;
+        height: 252mm !important;
         transform: none !important;
         box-shadow: none !important;
-        margin: 0 !important;
-        padding: 16mm 12mm 16mm 12mm !important;
+        margin: 0 auto !important;
+        padding: 18mm 14mm 18mm 14mm !important;
         overflow: hidden !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+        break-after: avoid !important;
+        page-break-after: avoid !important;
       }
 
       .stripe-top-left {
-        top: 2mm !important;
+        top: 4mm !important;
       }
 
       .stripe-bottom-right {
-        bottom: 2mm !important;
+        bottom: 4mm !important;
       }
 
       .cover-header {
-        margin-bottom: 12mm !important;
-        min-height: 0 !important;
+        margin-bottom: 16mm !important;
       }
 
       #cover-logo-img {
-        max-width: 100% !important;
-        max-height: 140px !important;
+        max-width: 420px !important;
+        max-height: 150px !important;
       }
 
       .cover-main-box {
-        padding: 26px 22px 32px 22px !important;
-        gap: 20px !important;
+        padding: 28px 24px 36px 24px !important;
+        gap: 22px !important;
       }
 
       .cover-obs-container {
-        margin-top: 18px !important;
+        margin-top: 20px !important;
       }
 
       .cover-pill-value.is-placeholder {
