@@ -625,11 +625,10 @@
         box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
       }
 
-      #post-car-photo {
+      #post-car-canvas,
+      #post-car-export-img {
         width: 100%;
         height: 100%;
-        object-fit: cover;
-        object-position: 50% 50%;
         display: none;
       }
 
@@ -904,7 +903,8 @@
           </button>
           <div class="photo-controls" id="photo-controls">
             <label for="photo-pos-y"
-              >Ajustar altura da foto <span id="photo-pos-val">50%</span></label
+              ><span id="photo-pos-label">Ajustar altura da foto</span>
+              <span id="photo-pos-val">50%</span></label
             >
             <input type="range" id="photo-pos-y" min="0" max="100" value="50" />
           </div>
@@ -1071,7 +1071,13 @@
 
               <!-- 2. Foto Central -->
               <div class="post-photo-frame">
-                <img id="post-car-photo" alt="Foto do veículo" />
+                <canvas
+                  id="post-car-canvas"
+                  width="1480"
+                  height="1030"
+                  aria-label="Foto do veículo"
+                ></canvas>
+                <img id="post-car-export-img" alt="Foto do veículo" />
                 <div class="photo-empty-state" id="photo-empty-state">
                   <strong>Foto do Veículo</strong>
                   <span>Toque em "Escolher Foto do Carro" ao lado</span>
@@ -1153,11 +1159,14 @@
 
         const carPhotoInput = document.getElementById("car-photo-input");
         const btnChoosePhoto = document.getElementById("btn-choose-photo");
-        const postCarPhoto = document.getElementById("post-car-photo");
+        const postCarCanvas = document.getElementById("post-car-canvas");
+        const postCarExportImg = document.getElementById("post-car-export-img");
         const photoEmptyState = document.getElementById("photo-empty-state");
         const photoControls = document.getElementById("photo-controls");
+        const photoPosLabel = document.getElementById("photo-pos-label");
         const photoPosY = document.getElementById("photo-pos-y");
         const photoPosVal = document.getElementById("photo-pos-val");
+        let loadedCarImg = null;
 
         const logoFileInput = document.getElementById("logo-file-input");
         const btnUploadLogo = document.getElementById("btn-upload-logo");
@@ -1234,24 +1243,62 @@
           el.addEventListener("input", updateAll);
         });
 
-        // Foto do carro
+        // Foto do carro (recorte proporcional em canvas para nunca distorcer no preview nem no PNG)
+        function renderCarPhoto() {
+          if (!loadedCarImg) return;
+          const cw = postCarCanvas.width;
+          const ch = postCarCanvas.height;
+          const iw = loadedCarImg.naturalWidth || loadedCarImg.width;
+          const ih = loadedCarImg.naturalHeight || loadedCarImg.height;
+          if (!iw || !ih) return;
+
+          const ctx = postCarCanvas.getContext("2d");
+          ctx.clearRect(0, 0, cw, ch);
+
+          const scale = Math.max(cw / iw, ch / ih);
+          const drawW = iw * scale;
+          const drawH = ih * scale;
+          const ratio = Number(photoPosY.value) / 100;
+
+          const isWider = drawW > cw + 1;
+          const isTaller = drawH > ch + 1;
+          const offsetX = isWider ? (cw - drawW) * ratio : (cw - drawW) * 0.5;
+          const offsetY = isTaller ? (ch - drawH) * ratio : (ch - drawH) * 0.5;
+
+          photoPosLabel.textContent = isWider
+            ? "Ajustar posição lateral da foto"
+            : "Ajustar altura da foto";
+
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = "high";
+          ctx.drawImage(loadedCarImg, offsetX, offsetY, drawW, drawH);
+        }
+
         btnChoosePhoto.addEventListener("click", () => carPhotoInput.click());
         carPhotoInput.addEventListener("change", (e) => {
           const file = e.target.files && e.target.files[0];
           if (!file) return;
           const reader = new FileReader();
           reader.onload = (ev) => {
-            postCarPhoto.src = ev.target.result;
-            postCarPhoto.style.display = "block";
-            photoEmptyState.style.display = "none";
-            photoControls.classList.add("is-visible");
+            const img = new Image();
+            img.onload = () => {
+              loadedCarImg = img;
+              photoPosY.value = 50;
+              photoPosVal.textContent = "50%";
+              renderCarPhoto();
+              postCarCanvas.style.display = "block";
+              photoEmptyState.style.display = "none";
+              photoControls.classList.add("is-visible");
+            };
+            img.src = ev.target.result;
           };
           reader.readAsDataURL(file);
+          carPhotoInput.value = "";
         });
 
         photoPosY.addEventListener("input", () => {
           photoPosVal.textContent = photoPosY.value + "%";
-          postCarPhoto.style.objectPosition = `50% ${photoPosY.value}%`;
+          renderCarPhoto();
         });
 
         // Escala responsiva (isolada para nunca gerar rolagem lateral no iPhone)
@@ -1366,6 +1413,26 @@
           btnDownloadPng.disabled = true;
           btnDownloadText.textContent = "Gerando Anúncio...";
           try {
+            if (loadedCarImg) {
+              renderCarPhoto();
+              const croppedDataUrl = postCarCanvas.toDataURL("image/jpeg", 0.95);
+              if (
+                postCarExportImg.src !== croppedDataUrl ||
+                !postCarExportImg.complete
+              ) {
+                await new Promise((resolve) => {
+                  postCarExportImg.onload = resolve;
+                  postCarExportImg.onerror = resolve;
+                  postCarExportImg.src = croppedDataUrl;
+                });
+              }
+              if (typeof postCarExportImg.decode === "function") {
+                try {
+                  await postCarExportImg.decode();
+                } catch (e) {}
+              }
+            }
+
             const canvas = await html2canvas(postCanvas, {
               scale: 1,
               useCORS: true,
@@ -1375,10 +1442,25 @@
               windowWidth: POST_SIZE,
               windowHeight: POST_SIZE,
               onclone: (doc) => {
+                const wrapper = doc.getElementById("preview-scale-wrapper");
+                if (wrapper) {
+                  wrapper.style.width = `${POST_SIZE}px`;
+                  wrapper.style.height = `${POST_SIZE}px`;
+                  wrapper.style.overflow = "visible";
+                }
                 const s = doc.getElementById("post-canvas");
-                s.style.position = "static";
+                s.style.position = "relative";
+                s.style.top = "0";
+                s.style.left = "0";
                 s.style.transform = "none";
                 s.style.boxShadow = "none";
+
+                if (loadedCarImg) {
+                  const clonedCanvas = doc.getElementById("post-car-canvas");
+                  const clonedImg = doc.getElementById("post-car-export-img");
+                  if (clonedCanvas) clonedCanvas.style.display = "none";
+                  if (clonedImg) clonedImg.style.display = "block";
+                }
               },
             });
             const clean = (s) =>
@@ -1409,13 +1491,18 @@
             inputPrice,
             inputFipe,
           ].forEach((el) => (el.value = ""));
-          postCarPhoto.removeAttribute("src");
-          postCarPhoto.style.display = "none";
+          loadedCarImg = null;
+          postCarCanvas
+            .getContext("2d")
+            .clearRect(0, 0, postCarCanvas.width, postCarCanvas.height);
+          postCarCanvas.style.display = "none";
+          postCarExportImg.removeAttribute("src");
+          postCarExportImg.style.display = "none";
           photoEmptyState.style.display = "block";
           photoControls.classList.remove("is-visible");
           photoPosY.value = 50;
           photoPosVal.textContent = "50%";
-          postCarPhoto.style.objectPosition = "50% 50%";
+          photoPosLabel.textContent = "Ajustar altura da foto";
           carPhotoInput.value = "";
           updateAll();
           inputModel.focus();
