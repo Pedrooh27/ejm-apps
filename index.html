@@ -566,7 +566,7 @@
       }
 
       html, body {
-        width: 210mm !important;
+        width: 100% !important;
         height: auto !important;
         min-height: 0 !important;
         margin: 0 !important;
@@ -586,7 +586,7 @@
       #preview-viewport,
       #preview-scale-wrapper {
         display: block !important;
-        width: 210mm !important;
+        width: 100% !important;
         height: auto !important;
         max-width: none !important;
         margin: 0 !important;
@@ -600,43 +600,72 @@
         position: relative !important;
         top: auto !important;
         left: auto !important;
-        width: 210mm !important;
-        height: 252mm !important;
+        width: 100% !important;
+        max-width: 185mm !important;
+        height: 235mm !important;
+        max-height: 235mm !important;
         transform: none !important;
         box-shadow: none !important;
         margin: 0 auto !important;
-        padding: 18mm 14mm 18mm 14mm !important;
+        padding: 16mm 10mm 16mm 10mm !important;
         overflow: hidden !important;
         break-inside: avoid !important;
         page-break-inside: avoid !important;
-        break-after: avoid !important;
-        page-break-after: avoid !important;
       }
 
       .stripe-top-left {
-        top: 4mm !important;
+        top: 3mm !important;
+        width: 210px !important;
       }
 
       .stripe-bottom-right {
-        bottom: 4mm !important;
+        bottom: 3mm !important;
+        width: 230px !important;
       }
 
       .cover-header {
-        margin-bottom: 16mm !important;
+        margin-bottom: 14mm !important;
+        gap: 24px !important;
+        min-height: 0 !important;
+      }
+
+      .dots-grid {
+        gap: 16px !important;
       }
 
       #cover-logo-img {
-        max-width: 420px !important;
-        max-height: 150px !important;
+        max-width: 290px !important;
+        max-height: 120px !important;
       }
 
       .cover-main-box {
-        padding: 28px 24px 36px 24px !important;
-        gap: 22px !important;
+        padding: 24px 20px 30px 20px !important;
+        gap: 18px !important;
+      }
+
+      .cover-field-label {
+        font-size: 20px !important;
+      }
+
+      .cover-field-label.is-bold {
+        font-size: 24px !important;
+      }
+
+      .cover-pill {
+        min-height: 54px !important;
+        padding: 8px 16px !important;
+      }
+
+      .cover-pill-value {
+        font-size: 26px !important;
+      }
+
+      .cover-pill-placa .cover-pill-value {
+        font-size: 30px !important;
       }
 
       .cover-obs-container {
-        margin-top: 20px !important;
+        margin-top: 16px !important;
       }
 
       .cover-pill-value.is-placeholder {
