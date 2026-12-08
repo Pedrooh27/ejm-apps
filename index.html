@@ -534,6 +534,10 @@
       }
 
       /* BLOCO CENTRAL */
+      .cover-center {
+        width: 100%;
+      }
+
       .cover-main-box {
         width: 100%;
         border: 3px solid var(--brand-red);
@@ -712,9 +716,9 @@
 
         html,
         body {
-          width: 218mm !important;
-          height: auto !important;
-          max-height: 218mm !important;
+          width: 100% !important;
+          height: 99% !important;
+          max-height: 99% !important;
           min-height: 0 !important;
           margin: 0 !important;
           padding: 0 !important;
@@ -734,7 +738,7 @@
         #preview-scale-wrapper {
           display: block !important;
           width: 100% !important;
-          height: auto !important;
+          height: 100% !important;
           max-width: none !important;
           margin: 0 !important;
           padding: 0 !important;
@@ -745,35 +749,40 @@
 
         #a4-sheet {
           position: relative !important;
-          top: auto !important;
-          left: auto !important;
+          top: 0 !important;
+          left: 0 !important;
           width: 100% !important;
-          max-width: 185mm !important;
-          height: 218mm !important;
-          max-height: 218mm !important;
+          max-width: none !important;
+          height: 100% !important;
+          max-height: 100% !important;
           transform: none !important;
           box-shadow: none !important;
-          margin: 0 auto !important;
-          padding: 16mm 10mm 16mm 10mm !important;
+          margin: 0 !important;
+          padding: 18mm 12mm 18mm 12mm !important;
+          display: flex !important;
+          flex-direction: column !important;
           overflow: hidden !important;
           break-inside: avoid !important;
           page-break-inside: avoid !important;
         }
 
         .stripe-top-left {
-          top: 3mm !important;
-          width: 210px !important;
+          top: 4mm !important;
+          left: 0 !important;
+          width: 58mm !important;
         }
 
         .stripe-bottom-right {
-          bottom: 3mm !important;
-          width: 230px !important;
+          bottom: 4mm !important;
+          right: 0 !important;
+          width: 64mm !important;
         }
 
         .cover-header {
-          margin-bottom: 14mm !important;
+          margin-bottom: 0 !important;
           gap: 24px !important;
           min-height: 0 !important;
+          flex-shrink: 0 !important;
         }
 
         .dots-grid {
@@ -781,38 +790,44 @@
         }
 
         #cover-logo-img {
-          max-width: 290px !important;
-          max-height: 120px !important;
+          max-width: 280px !important;
+          max-height: 115px !important;
+        }
+
+        .cover-center {
+          width: 100% !important;
+          margin-top: auto !important;
+          margin-bottom: auto !important;
         }
 
         .cover-main-box {
-          padding: 24px 20px 30px 20px !important;
-          gap: 18px !important;
+          padding: 26px 22px 32px 22px !important;
+          gap: 20px !important;
         }
 
         .cover-field-label {
-          font-size: 20px !important;
+          font-size: 22px !important;
         }
 
         .cover-field-label.is-bold {
-          font-size: 24px !important;
-        }
-
-        .cover-pill {
-          min-height: 54px !important;
-          padding: 8px 16px !important;
-        }
-
-        .cover-pill-value {
           font-size: 26px !important;
         }
 
+        .cover-pill {
+          min-height: 56px !important;
+          padding: 8px 18px !important;
+        }
+
+        .cover-pill-value {
+          font-size: 28px !important;
+        }
+
         .cover-pill-placa .cover-pill-value {
-          font-size: 30px !important;
+          font-size: 32px !important;
         }
 
         .cover-obs-container {
-          margin-top: 16px !important;
+          margin-top: 18px !important;
         }
 
         .cover-pill-value.is-placeholder {
@@ -985,63 +1000,65 @@
                 </div>
               </div>
 
-              <!-- Bloco Central -->
-              <div class="cover-main-box">
-                <div class="cover-field">
-                  <div class="cover-field-label is-bold">CARRO:</div>
-                  <div class="cover-pill">
-                    <div
-                      class="cover-pill-value is-placeholder"
-                      id="preview-carro"
-                    >
-                      Sandero EXP 16v
-                    </div>
-                  </div>
-                </div>
-
-                <div class="cover-row-2">
+              <!-- Bloco Central + Observação -->
+              <div class="cover-center">
+                <div class="cover-main-box">
                   <div class="cover-field">
-                    <div class="cover-field-label">COR</div>
+                    <div class="cover-field-label is-bold">CARRO:</div>
                     <div class="cover-pill">
                       <div
                         class="cover-pill-value is-placeholder"
-                        id="preview-cor"
+                        id="preview-carro"
                       >
-                        Verde
+                        Sandero EXP 16v
                       </div>
                     </div>
                   </div>
-                  <div class="cover-field">
-                    <div class="cover-field-label">ANO</div>
-                    <div class="cover-pill">
-                      <div
-                        class="cover-pill-value is-placeholder"
-                        id="preview-ano"
-                      >
-                        2011
+
+                  <div class="cover-row-2">
+                    <div class="cover-field">
+                      <div class="cover-field-label">COR</div>
+                      <div class="cover-pill">
+                        <div
+                          class="cover-pill-value is-placeholder"
+                          id="preview-cor"
+                        >
+                          Verde
+                        </div>
+                      </div>
+                    </div>
+                    <div class="cover-field">
+                      <div class="cover-field-label">ANO</div>
+                      <div class="cover-pill">
+                        <div
+                          class="cover-pill-value is-placeholder"
+                          id="preview-ano"
+                        >
+                          2011
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="cover-row-placa">
+                    <div class="cover-field">
+                      <div class="cover-field-label">PLACA</div>
+                      <div class="cover-pill cover-pill-placa">
+                        <div
+                          class="cover-pill-value is-placeholder"
+                          id="preview-placa"
+                        >
+                          ETR1A20
+                        </div>
                       </div>
                     </div>
                   </div>
                 </div>
 
-                <div class="cover-row-placa">
-                  <div class="cover-field">
-                    <div class="cover-field-label">PLACA</div>
-                    <div class="cover-pill cover-pill-placa">
-                      <div
-                        class="cover-pill-value is-placeholder"
-                        id="preview-placa"
-                      >
-                        ETR1A20
-                      </div>
-                    </div>
-                  </div>
+                <!-- Observação opcional -->
+                <div class="cover-obs-container" id="preview-obs-container">
+                  <div class="cover-obs-text" id="preview-obs"></div>
                 </div>
-              </div>
-
-              <!-- Observação opcional -->
-              <div class="cover-obs-container" id="preview-obs-container">
-                <div class="cover-obs-text" id="preview-obs"></div>
               </div>
             </div>
           </div>
@@ -1260,8 +1277,16 @@
               windowWidth: A4_W,
               windowHeight: A4_H,
               onclone: (doc) => {
+                const wrapper = doc.getElementById("preview-scale-wrapper");
+                if (wrapper) {
+                  wrapper.style.width = `${A4_W}px`;
+                  wrapper.style.height = `${A4_H}px`;
+                  wrapper.style.overflow = "visible";
+                }
                 const s = doc.getElementById("a4-sheet");
-                s.style.position = "static";
+                s.style.position = "relative";
+                s.style.top = "0";
+                s.style.left = "0";
                 s.style.transform = "none";
                 s.style.boxShadow = "none";
                 doc
